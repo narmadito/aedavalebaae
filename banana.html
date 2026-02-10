@@ -1,0 +1,22 @@
+<form id="todoForm">
+  <input type="text" id="todoInput" required>
+  <button type="submit">Add</button>
+</form>
+
+<ul id="todoList"></ul>
+
+<script>
+const form = document.getElementById("todoForm");
+const input = document.getElementById("todoInput");
+const list = document.getElementById("todoList");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const li = document.createElement("li");
+  li.textContent = input.value;
+  list.appendChild(li);
+
+  input.value = "";
+});
+</script>

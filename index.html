@@ -1,0 +1,18 @@
+<textarea id="text" maxlength="100"></textarea>
+<p id="counter">0/50</p>
+
+<script>
+const textarea = document.getElementById("text");
+const counter = document.getElementById("counter");
+
+textarea.addEventListener("input", () => {
+  const length = textarea.value.length;
+  counter.textContent = `${length}/50`;
+
+  if (length > 50) {
+    counter.style.color = "red";
+  } else {
+    counter.style.color = "black";
+  }
+});
+</script>
